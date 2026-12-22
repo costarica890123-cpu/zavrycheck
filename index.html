@@ -1,0 +1,821 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erkan Berber | Modern Kuaför & Berber</title>
+  <!-- Font Awesome 6 (ücretsiz) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9f7f4;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* renk değişkenleri */
+    :root {
+      --bg-dark: #111111;
+      --bg-light: #f9f7f4;
+      --gold: #c9a45c;
+      --gold-light: #e0c28d;
+      --text-dark: #1e1e1e;
+      --text-light: #f0f0f0;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER */
+    header {
+      background-color: var(--bg-dark);
+      color: white;
+      padding: 18px 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      color: var(--gold);
+      font-size: 2.2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: #eee;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      transition: 0.2s;
+      cursor: pointer;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(105deg, #111 0%, #1f1f1f 100%);
+      color: white;
+      padding: 80px 0 100px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero::after {
+      content: "✂️";
+      font-size: 280px;
+      position: absolute;
+      right: -30px;
+      bottom: -60px;
+      opacity: 0.04;
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero-content h1 .gold {
+      color: var(--gold);
+      display: inline-block;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      color: #ccc;
+      max-width: 550px;
+      margin-bottom: 32px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201, 164, 92, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      border: none;
+      color: #111;
+      font-weight: 800;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px rgba(201, 164, 92, 0.4);
+      transition: 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .btn-primary i {
+      font-size: 1.2rem;
+    }
+
+    .btn-primary:hover {
+      background: #dbb86b;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(201, 164, 92, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #555;
+      color: #fff;
+      font-weight: 600;
+      padding: 14px 30px;
+      border-radius: 50px;
+      transition: 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      background: #222;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.6);
+      border: 2px solid rgba(201, 164, 92, 0.3);
+      height: 380px;
+      background-image: url('https://images.pexels.com/photos/1319460/pexels-photo-1319460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+      background-size: cover;
+      background-position: center 30%;
+    }
+
+    /* HİZMETLER */
+    .services {
+      padding: 90px 0;
+      background: var(--bg-light);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #111;
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s;
+      border: 1px solid #eee;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-light);
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #111;
+    }
+
+    .service-card p {
+      color: #666;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+    }
+
+    /* EKİP / USTALAR */
+    .team {
+      padding: 80px 0;
+      background: #fff;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 35px;
+      margin-top: 50px;
+    }
+
+    .team-card {
+      background: var(--bg-light);
+      border-radius: 30px;
+      padding: 30px 20px 25px;
+      text-align: center;
+      width: 260px;
+      transition: 0.2s;
+      border: 1px solid #eaeaea;
+    }
+
+    .team-card:hover {
+      border-color: var(--gold);
+      transform: scale(1.02);
+    }
+
+    .team-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      background-size: cover;
+      background-position: center;
+      border: 4px solid var(--gold);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .team-card h4 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .team-card .title {
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .team-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* YORUMLAR */
+    .testimonials {
+      background: var(--bg-dark);
+      color: white;
+      padding: 80px 0;
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .testimonials .section-title, 
+    .testimonials .section-subtitle {
+      color: white;
+    }
+
+    .testimonials .section-subtitle {
+      color: #bbb;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .review-card {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid #333;
+    }
+
+    .review-card i {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .review-card p {
+      font-style: italic;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-avatar {
+      background: var(--gold);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #111;
+      font-size: 1.2rem;
+    }
+
+    .reviewer-info h5 {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .reviewer-info span {
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    /* İLETİŞİM */
+    .contact {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+
+    .contact-wrapper {
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 40px;
+      padding: 50px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eee;
+    }
+
+    .contact-info {
+      flex: 1 1 250px;
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #111;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .contact-detail i {
+      width: 48px;
+      height: 48px;
+      background: #f0eae1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+
+    .contact-detail div p:first-child {
+      font-weight: 600;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .contact-detail div p:last-child {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #111;
+    }
+
+    .contact-form {
+      flex: 1 1 350px;
+    }
+
+    .contact-form h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #111;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 40px;
+      border: 1.5px solid #ddd;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fafafa;
+      transition: 0.2s;
+    }
+
+    .form-group textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .btn-submit {
+      background: var(--bg-dark);
+      color: white;
+      border: none;
+      padding: 16px 42px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid var(--bg-dark);
+    }
+
+    .btn-submit:hover {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      padding: 40px 0;
+      text-align: center;
+      border-top: 2px solid var(--gold);
+    }
+
+    footer i {
+      color: var(--gold);
+      margin: 0 8px;
+      transition: 0.2s;
+    }
+
+    footer i:hover {
+      color: #fff;
+    }
+
+    .footer-social {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    /* MOBİL */
+    @media (max-width: 768px) {
+      .header-flex {
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+
+      .contact-wrapper {
+        padding: 30px;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero-image {
+        height: 250px;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo">
+        <i class="fas fa-scissors"></i>
+        <span>Erkan Berber</span>
+      </div>
+      <div class="nav-links">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#ekip">Ekip</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+      <button class="btn-outline" onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Randevu Al
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-star" style="margin-right: 6px;"></i> 2012'den beri profesyonel hizmet
+          </div>
+          <h1>
+            <span class="gold">Erkan</span> Berber<br>
+            Stilinize <span class="gold">Yön</span> Verin
+          </h1>
+          <p>Modern saç kesimi, sakal tasarımı ve bakım hizmetleri. Uzman ekibimizle kendinizi özel hissedin.</p>
+          <div class="hero-cta">
+            <a href="#iletisim" class="btn-primary"><i class="fas fa-clock"></i> Hemen Randevu</a>
+            <a href="#hizmetler" class="btn-secondary"><i class="fas fa-list"></i> Hizmetleri Gör</a>
+          </div>
+        </div>
+        <div class="hero-image"></div>
+      </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section id="hizmetler" class="services">
+      <div class="container">
+        <h2 class="section-title">Hizmetlerimiz</h2>
+        <p class="section-subtitle">Kaliteli malzemeler ve uzman ellerle en iyi görünüm</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-cut service-icon"></i>
+            <h3>Saç Kesimi</h3>
+            <p>Yüz şeklinize uygun, modern ve klasik kesimler.</p>
+            <div class="price">₺350</div>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-razor service-icon"></i>
+            <h3>Sakal Tasarımı</h3>
+            <p>Şekillendirme, kesim ve bakım ile ideal sakal.</p>
+            <div class="price">₺200</div>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-hot-tub service-icon"></i>
+            <h3>Saç & Sakal Bakımı</h3>
+            <p>Besleyici bakımlar ve sıcak havlu ritüeli.</p>
+            <div class="price">₺450</div>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-child service-icon"></i>
+            <h3>Çocuk Kesimi</h3>
+            <p>Çocuklar için özel ilgi, eğlenceli deneyim.</p>
+            <div class="price">₺200</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EKİP -->
+    <section id="ekip" class="team">
+      <div class="container">
+        <h2 class="section-title">Uzman Ekibimiz</h2>
+        <p class="section-subtitle">İşini tutkuyla yapan profesyoneller</p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-img" style="background-image: url('https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+            <h4>Erkan Yılmaz</h4>
+            <div class="title">Kurucu & Usta Berber</div>
+            <p>20 yılı aşkın deneyim, klasik ve modern teknikler.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-img" style="background-image: url('https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+            <h4>Mehmet K.</h4>
+            <div class="title">Saç Tasarım Uzmanı</div>
+            <p>Renk ve şekillendirme konusunda uzman.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-img" style="background-image: url('https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+            <h4>Ali D.</h4>
+            <div class="title">Sakal & Bakım Uzmanı</div>
+            <p>Geleneksel sakal bakımı ve modern dokunuşlar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YORUMLAR -->
+    <section id="yorumlar" class="testimonials">
+      <div class="container">
+        <h2 class="section-title">Müşteri Yorumları</h2>
+        <p class="section-subtitle">Bizi tercih edenler ne diyor?</p>
+        <div class="review-grid">
+          <div class="review-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Erkan Berber gerçekten işinin ehli. Saç kesimimden çok memnun kaldım, ortam çok ferah.</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">A</div>
+              <div class="reviewer-info">
+                <h5>Ahmet Y.</h5>
+                <span>Müşteri</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Yıllardır gidiyorum, hiçbir zaman hayal kırıklığına uğramadım. Sakal tasarımı harika.</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">M</div>
+              <div class="reviewer-info">
+                <h5>Murat K.</h5>
+                <span>Müşteri</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Çocuğumu götürdüm, çok ilgili ve sabırlıydılar. Kesinlikle tavsiye ederim.</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">S</div>
+              <div class="reviewer-info">
+                <h5>Selin T.</h5>
+                <span>Müşteri</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h3><i class="fas fa-map-pin" style="color: var(--gold); margin-right: 10px;"></i>Bize Ulaşın</h3>
+            <div class="contact-detail">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <p>Adres</p>
+                <p>Merkez Mah. Berber Cad. No:12, İstanbul</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <p>Telefon</p>
+                <p>+90 212 123 45 67</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-clock"></i>
+              <div>
+                <p>Çalışma Saatleri</p>
+                <p>Pzt - Cmt: 09:00 
